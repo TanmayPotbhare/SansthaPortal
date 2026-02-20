@@ -1,0 +1,329 @@
+{% extends 'Homepages/Layout/layout.html' %}
+{% block content %}
+
+<div class="section">
+  <div class="container">
+
+    <div class="login-card-wrapper">
+
+      <div class="login-card">
+
+        <!-- ================= LEFT SIDE (LOGIN) ================= -->
+        <div class="login-left">
+
+          <div class="login-header">
+            <div class="company-logo">
+              <img src="/static/homepage/images/National-Emblem.png"
+                   alt="Emblem Logo"
+                   class="emblem">
+            </div>
+
+            <!-- Login Heading -->
+            <div id="loginHeading">
+                <h2 class="loginToggle">Login</h2>
+                <p class="loginToggle">Please sign in to your account</p>
+            </div>
+
+            <!-- Register Heading -->
+            <div id="registerHeading" style="display: none;">
+                <h2 class="registerToggle">Register Here</h2>
+                <p class="registerToggle">Please register here to create your account</p>
+            </div>
+
+          </div>
+
+          <div class="form-wrapper">
+
+              <form action="/submit-login" method="POST" class="login-form active" id="loginForm" novalidate>
+                <div class="form-group">
+                  <label class="required" for="user_id">User ID</label>
+                  <input type="text" id="user_id" name="user_id" required>
+                  <span class="error-message" id="emailError"></span>
+                </div>
+                <div class="form-group password-group">
+                  <label class="required" for="password">Password</label>
+                  <input type="password" id="password" name="password" required>
+                  <button type="button" class="password-toggle" onclick="togglePassword()">👁</button>
+                  <span class="error-message" id="passwordError"></span>
+                </div>
+                <div class="form-group captcha-group">
+                  <label class="required">Captcha</label>
+
+                  <div class="captcha-row">
+                    <canvas id="captchaCanvas" width="140" height="45"></canvas>
+                    <button type="button" class="captcha-refresh" onclick="generateCaptcha()">⟳</button>
+                  </div>
+
+                  <input type="text" id="captchaInput" placeholder="Enter Captcha" required>
+                  <span class="error-message" id="captchaError"></span>
+                </div>
+
+    <!--            <div class="form-options">-->
+    <!--              <label style="font-size:12px;">-->
+    <!--                <input type="checkbox" name="remember">-->
+    <!--                Keep me signed in-->
+    <!--              </label>-->
+    <!--            </div>-->
+                <div class="form-options" style="display: flex; justify-content: space-between; align-items: center;">
+
+                  <label style="font-size:12px;">
+                    <input type="checkbox" name="remember">
+                    Keep me signed in
+                  </label>
+
+                  <a href="#" onclick="showRegister()" style="font-size:12px; text-decoration:none; color:red;">
+                    <strong>New Sanstha Registration</strong>
+                  </a>
+
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+              </form>
+
+
+              <!-- REGISTER FORM -->
+              <form id="registerForm" action="/submit-register" method="POST" class="login-form">
+
+                  <div class="form-group">
+                      <label class="required">Name of Sanstha</label>
+                      <input type="text" name="sanstha_name" placeholder="Enter your Sanstha Name" required>
+                  </div>
+
+                  <div class="row-group">
+                        <label class="required">State</label>
+                        <select name="state_id" id="state" required>
+                            <option value="">-- Select State --</option>
+                            {% for row in state_result %}
+                                <option value="{{ row['state_id'] }}"
+                                        data-name="{{ row['state_name'] }}">
+                                    {{ row['state_name'] }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <input type="hidden" name="state_name" id="state_name">
+                  </div>
+
+                  <div class="row-group">
+                      <label class="required">Registration District</label>
+                      <select name="district" id="district" required>
+                        <option value="">-- Select District --</option>
+                    </select>
+                  </div>
+
+                  <div class="row-group">
+                      <label class="required">Mobile Number</label>
+                      <input type="tel" name="mobile" maxlength="10" required>
+                  </div>
+
+                  <div class="row-group">
+                      <label class="required">User ID</label>
+                      <input type="text" name="user_id" required>
+                  </div>
+
+                  <div class="row-group">
+                      <label class="required">Password</label>
+                      <input type="password" name="password" required>
+                  </div>
+
+                  <div class="row-group">
+                      <label class="required">Confirm Password</label>
+                      <input type="password" name="confirm_password" required>
+                  </div>
+
+                  <!-- Captcha Section -->
+                  <div class="form-group captcha-group">
+                    <label class="required">Captcha</label>
+
+                    <div class="captcha-row">
+                      <canvas id="registrationCaptchaCanvas" width="140" height="45"></canvas>
+                      <button type="button" class="captcha-refresh" onclick="generateRegistrationCaptcha()">⟳</button>
+                    </div>
+
+                    <input type="text" id="registrationCaptchaInput" placeholder="Enter Captcha" required>
+                    <span class="error-message" id="registrationCaptchaError"></span>
+                  </div>
+
+                  <!-- Bottom Links -->
+                  <div class="form-options" style="display: flex; justify-content: space-between; align-items: center;">
+
+                      <label style="font-size:12px; color: blue;">
+                        <strong>Reset Form</strong>
+                      </label>
+
+                      <a href="#" onclick="showLogin()" style="font-size:12px; text-decoration:none; color:red;">
+                        <strong>Back to Login</strong>
+                      </a>
+
+                  </div>
+
+                  <button type="submit" class="login-btn">
+                      Register
+                  </button>
+
+              </form>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SIDE (INFO + STATS) ================= -->
+        <div class="login-right">
+
+          <div class="right-content">
+            <h2 style="color:white; text-align:center;">Welcome to Sanstha Portal</h2>
+
+            <p class="portal-desc">
+              Empowering Education Administration through Digital Transformation.
+            </p>
+
+            <div class="info-cards">
+
+              <div class="info-card">
+                <div class="icon-circle">👥</div>
+                <h4>Mapped Sanstha</h4>
+                <span>8,37,656</span>
+              </div>
+
+              <div class="info-card">
+                <div class="icon-circle">🏫</div>
+                <h4>Unmapped sanstha</h4>
+                <span>7,33,346</span>
+              </div>
+
+              <div class="info-card">
+                <div class="icon-circle">👔</div>
+                <h4>Unmapped schools</h4>
+                <span>1,04,310</span>
+              </div>
+
+            </div>
+
+            <div class="data-source-footer" style="color:white;">
+              <div class="udise-badge">UD+</div>
+              <div>
+                <span class="source-text"><strong>Source</strong>: UDISE+</span>
+                <span class="ministry-text">
+                  | Ministry of Education, Government of India
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function setupCaptcha(canvasId, inputId, errorId, formId) {
+
+        let captchaText = "";
+        const canvas = document.getElementById(canvasId);
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+        const form = document.getElementById(formId);
+
+        if (!canvas || !form) return; // Prevent errors if form not present
+
+        const ctx = canvas.getContext("2d");
+
+        function generateCaptcha() {
+            captchaText = Math.random().toString(36).substring(2, 8).toUpperCase();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = "22px Arial";
+            ctx.fillStyle = "#0f172a";
+            ctx.fillText(captchaText, 20, 30);
+        }
+
+        form.addEventListener("submit", function (e) {
+            if (input.value.trim() !== captchaText) {
+                e.preventDefault();
+                error.textContent = "Invalid captcha.";
+                generateCaptcha();
+            }
+        });
+
+        // Refresh button
+        canvas.nextElementSibling.addEventListener("click", generateCaptcha);
+
+        generateCaptcha();
+    }
+
+    // Setup both captchas safely
+    setupCaptcha("captchaCanvas", "captchaInput", "captchaError", "loginForm");
+    setupCaptcha("registrationCaptchaCanvas", "registrationCaptchaInput", "registrationCaptchaError", "registerForm");
+
+});
+</script>
+
+<script>
+    function showRegister() {
+        document.getElementById("loginForm").classList.remove("active");
+        document.getElementById("registerForm").classList.add("active");
+        document.getElementById("loginHeading").style.display = "none";
+        document.getElementById("registerHeading").style.display = "block";
+    }
+
+    function showLogin() {
+        document.getElementById("registerForm").classList.remove("active");
+        document.getElementById("loginForm").classList.add("active");
+        document.getElementById("loginHeading").style.display = "block";
+        document.getElementById("registerHeading").style.display = "none";
+    }
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        let stateDropdown = document.getElementById("state");
+        let districtDropdown = document.getElementById("district");
+        let hiddenStateName = document.getElementById("state_name");
+
+        stateDropdown.addEventListener("change", function () {
+
+            let stateId = this.value;
+            let selectedOption = this.options[this.selectedIndex];
+            let stateName = selectedOption.getAttribute("data-name");
+
+            // Set hidden state name
+            hiddenStateName.value = stateName ? stateName : "";
+
+            // Reset district dropdown
+            districtDropdown.innerHTML = '<option value="">Loading...</option>';
+
+            if (stateId) {
+                fetch("/get-districts/" + stateId)
+                    .then(response => response.json())
+                    .then(data => {
+                        districtDropdown.innerHTML = '<option value="">-- Select District --</option>';
+
+                        data.forEach(function (district) {
+                            let option = document.createElement("option");
+                            option.value = district.district_id;
+                            option.textContent = district.district_name;
+                            districtDropdown.appendChild(option);
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching districts:", error);
+                        districtDropdown.innerHTML = '<option value="">Error loading districts</option>';
+                    });
+            } else {
+                districtDropdown.innerHTML = '<option value="">-- Select District --</option>';
+            }
+        });
+
+    });
+</script>
+
+{% endblock %}

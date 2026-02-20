@@ -1,0 +1,165 @@
+<!-- 🔹 1. TOP SMALL HEADER -->
+<div class="top-header">
+    <div class="container">
+        <span>{{ multilingual_content[language]['government-of-Maharashtra'] }}</span>
+        <div class="top-links">
+            <a href="#">{{ multilingual_content[language]['skip-navigation'] }}</a>
+            <a href="#">{{ multilingual_content[language]['A-'] }}</a>
+            <a href="#">{{ multilingual_content[language]['A'] }}</a>
+            <a href="#">{{ multilingual_content[language]['A+'] }}</a>
+            <a href="{{ url_for('set_language', lang='marathi') }}">मराठी</a>
+            <a href="{{ url_for('set_language', lang='english') }}">English</a>
+        </div>
+    </div>
+</div>
+
+<!-- 🔹 2. BIG MIDDLE HEADER (LOGO + IMAGES) -->
+<div class="main-header">
+    <div class="container header-flex">
+
+        <!-- LEFT: LOGO + TITLE (INLINE) -->
+        <div class="logo-title">
+            <img src="/static/homepage/images/Maharashtra-Mudra.jpg"
+                 alt="Government of Maharashtra Logo"
+                 class="header-logo">
+
+            <div class="header-title">
+                <!-- Marathi -->
+<!--                <small class="text-muted">अधिकृत संकेतस्थळ</small>-->
+<!--                <h1>Website Name / Title</h1>-->
+<!--                <p>Website Subtitle</p>-->
+
+<!--                <hr>-->
+
+                <!-- English -->
+                <small class="text-muted mt-1 d-block">{{ multilingual_content[language]['official-website'] }}</small>
+                <p>{{ multilingual_content[language]['website-subtitle1'] }}</p>
+                <p>{{ multilingual_content[language]['website-subtitle2'] }}</p>
+            </div>
+        </div>
+
+        <div>
+            <h1 style="color: #494989; font-family: Lucida Handwriting;">
+                {{ multilingual_content[language]['website-name'] }}
+            </h1>
+        </div>
+
+        <!-- RIGHT: NATIONAL EMBLEM -->
+        <div class="header-right">
+          <img src="/static/homepage/images/flag-removebg-preview.png"
+               alt="Indian National Flag"
+               class="header-emblem">
+
+          <img src="/static/homepage/images/National-Emblem.png"
+               alt="National Emblem of India"
+               class="header-emblem">
+        </div>
+
+    </div>
+</div>
+
+
+<!-- 🔹3. LEADERS CAROUSEL HEADER -->
+<div class="leaders-header">
+    <div class="container">
+
+        <h5 class="leaders-title">{{ multilingual_content[language]['honourable-leaders'] }}</h5>
+
+        <div class="owl-carousel leaders-carousel">
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/devendra_fadnavis.jpg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['devendra_phadanvis'] }}</strong>
+                    <span>{{ multilingual_content[language]['devendra_phadanvis_post'] }}</span>
+                </div>
+            </div>
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/Eknath-Shinde.jpg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['eknath_shinde'] }}</strong>
+                    <span>{{ multilingual_content[language]['eknath_shinde_post'] }}</span>
+                </div>
+            </div>
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/Sunetra-Pawar.jpg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['sunetra_pawar'] }}</strong>
+                    <span>{{ multilingual_content[language]['sunetra_pawar_post'] }}</span>
+                </div>
+            </div>
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/Dadaji-Bhuse.jpg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['dadaji_bhuse'] }}</strong>
+                    <span>{{ multilingual_content[language]['dadaji_bhuse_post'] }}</span>
+                </div>
+            </div>
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/Pankaj-Bhoyar.jpeg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['pankaj-bhoyar'] }}</strong>
+                    <span>{{ multilingual_content[language]['pankaj-bhoyar-Post'] }}</span>
+                </div>
+            </div>
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/Secretary-Edu.jpg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['ranjit-deol'] }}</strong>
+                    <span>{{ multilingual_content[language]['ranjit-deol-Post'] }}</span>
+                </div>
+            </div>
+
+            <div class="leader-item">
+                <img src="/static/homepage/images/Leaders/Sachindra-Singh.jpeg">
+                <div class="leader-info">
+                    <strong>{{ multilingual_content[language]['sachindra-singh'] }}</strong>
+                    <span>{{ multilingual_content[language]['sachindra-singh-Post'] }}</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- 🔹 4. BOTTOM SMALL HEADER (NAVIGATION) -->
+<nav class="nav-header">
+    <ul class="nav-menu">
+        <li><a href="/">{{ multilingual_content[language]['home-menu'] }}</a></li>
+        <li><a href="/about-us">{{ multilingual_content[language]['about-menu'] }}</a></li>
+        <li><a href="/staff-profile-highlights">{{ multilingual_content[language]['staff-profile'] }}</a></li>
+        <li><a href="#">{{ multilingual_content[language]['gr-menu'] }}</a></li>
+        <li><a href="#">{{ multilingual_content[language]['circular-menu'] }}</a></li>
+        <li><a href="#">{{ multilingual_content[language]['notices-menu'] }}</a></li>
+        <li><a href="#">{{ multilingual_content[language]['contact-menu'] }}</a></li>
+        <li><a href="/login">{{ multilingual_content[language]['login-menu'] }}</a></li>
+    </ul>
+</nav>
+
+
+
+<!-- 🔹 5. LATEST UPDATES BAR -->
+<div class="latest-updates">
+  <div class="updates-wrapper">
+
+    <div class="updates-label" style="background-color: #ba6e4d;">
+      Updates ❯❯
+    </div>
+
+    <div class="updates-marquee">
+      <marquee>
+        Staff data verification for 2025-26 academic year in progress |
+        Circular No. 42/2025 - Service Record Updates |
+        Staff Training schedule released on DIKSHA Portal
+      </marquee>
+    </div>
+
+  </div>
+</div>

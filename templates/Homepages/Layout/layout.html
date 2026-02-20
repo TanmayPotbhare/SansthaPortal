@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sanstha Portal - {{ title }}</title>
+    <link rel="stylesheet" href="/static/homepage/css_files/homepage.css">
+    <link rel="icon" href="/static/homepage/images/flag-removebg-preview.png">
+
+    <!-- jQuery (MUST BE FIRST) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+
+{% include 'Homepages/Layout/header.html' %}
+{% include 'sweetalert.html' %}
+
+{% block content %}{% endblock %}
+
+{% include 'Homepages/Layout/footer.html' %}
+
+<!-- Owl Carousel JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+$(document).ready(function () {
+    $('.leaders-carousel').owlCarousel({
+        loop: true,
+        autoplay: true,
+        autoplayTimeout: 3000,
+        smartSpeed: 800,
+        margin: 20,
+        nav: false,
+        dots: false,
+        responsive: {
+            0: { items: 1 },
+            768: { items: 3 },
+            992: { items: 4 }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

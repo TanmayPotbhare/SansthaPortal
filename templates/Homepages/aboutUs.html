@@ -1,0 +1,75 @@
+{% extends 'Homepages/Layout/layout.html' %}
+{% block content %}
+
+<!-- 🔹 5. Section 1 -->
+<main id="aboutus">
+
+    <!-- ===== Breadcrumbs ===== -->
+    <section class="breadcrumbs">
+        <div class="container">
+            <ol>
+                <li><a href="/">{{ multilingual_content[language]['main-heading'] }}</a></li>
+                <li>{{ multilingual_content[language]['about'] }}</li>
+            </ol>
+            <h2>{{ multilingual_content[language]['about-org'] }}</h2>
+        </div>
+    </section>
+
+    <!-- ===== Content ===== -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-row">
+
+                <!-- Left Text -->
+                <div class="about-text">
+                    <h3 class="tri-heading">
+                        {{ multilingual_content[language]['org-name'] }}
+                    </h3>
+
+                    <p>
+                        {{ multilingual_content[language]['para1'] }}
+                    </p>
+
+                    <p>
+                        {{ multilingual_content[language]['para2'] }}
+                    </p>
+
+                    <h4 class="section-subtitle">{{ multilingual_content[language]['heading'] }}</h4>
+
+                    <ol class="objectives">
+                        <li>{{ multilingual_content[language]['point1'] }}</li>
+                        <li>{{ multilingual_content[language]['point2'] }}</li>
+                        <li>{{ multilingual_content[language]['point3'] }}</li>
+                        <li>{{ multilingual_content[language]['point4'] }}</li>
+                        <li>{{ multilingual_content[language]['point5'] }}</li>
+                        <li>{{ multilingual_content[language]['point6'] }}</li>
+                    </ol>
+                </div>
+
+                <!-- Right Image -->
+                <div class="about-image">
+                    <img src="/static/homepage/images/Gemini.png"
+                         alt="Institution Building">
+                </div>
+
+            </div>
+
+            <!-- Bottom Paragraph -->
+            <div class="about-footer">
+                <p>
+                    {{ multilingual_content[language]['para3'] }}
+                </p>
+
+                <p>
+                    {{ multilingual_content[language]['para4'] }}
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+
+{% endblock %}

@@ -1,0 +1,251 @@
+{% extends 'Staff_Dashboard/layout/layout.html' %}
+{% block content %}
+
+<!--staff.resilient-lab.com-->
+
+<div class="nxl-content">
+            <!-- [ page-header ] start -->
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Staff Profile</h5>
+                    </div>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item">Personal Details</li>
+                    </ul>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex d-md-none">
+                            <a href="javascript:void(0)" class="page-header-right-close-toggle">
+                                <i class="feather-arrow-left me-2"></i>
+                                <span>Back</span>
+                            </a>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+                            <div id="reportrange" class="reportrange-picker d-flex align-items-center">
+                                <span class="reportrange-picker-field"></span>
+                            </div>
+                            <div class="dropdown filter-dropdown">
+                                <a class="btn btn-md btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 10" data-bs-auto-close="outside">
+                                    <i class="feather-filter me-2"></i>
+                                    <span>Filter</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <div class="dropdown-item">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="Role" checked="checked" />
+                                            <label class="custom-control-label c-pointer" for="Role">Section 1</label>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-item">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="Team" checked="checked" />
+                                            <label class="custom-control-label c-pointer" for="Team">Section 2</label>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-item">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="Emails" checked="checked" />
+                                            <label class="custom-control-label c-pointer" for="Email">Section 3</label>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-item">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="Member" checked="checked" />
+                                            <label class="custom-control-label c-pointer" for="Member">Section 4</label>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-item">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="Recommendation" checked="checked" />
+                                            <label class="custom-control-label c-pointer" for="Recommendation">Section 5</label>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-plus me-3"></i>
+                                        <span>Create New</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-filter me-3"></i>
+                                        <span>Manage Filter</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-md-none d-flex align-items-center">
+                        <a href="javascript:void(0)" class="page-header-right-open-toggle">
+                            <i class="feather-align-right fs-20"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+
+            <!-- [ Main Content ] start -->
+            <div class="main-content">
+
+                <div class="card">
+                    <div class="card-body">
+
+                        <h5 class="text-center mb-4"> Personal Details </h5>
+
+                        <div class="card-md-12">
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label for="first_name" class="text-dark fw-bold">First Name<span class="text-danger">*</span></label>
+                                    <input type="text" id="first_name" name="first_name"
+                                           class="form-control"
+                                           placeholder="Enter First Name"
+                                           required
+                                           readonly
+                                           value="{{ result['first_name'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="middle_name" class="text-dark fw-bold">Middle Name<span class="text-danger">*</span></label>
+                                    <input type="text" id="middle_name" name="middle_name"
+                                           class="form-control"
+                                           placeholder="Enter Middle Name"
+                                           required
+                                           readonly
+                                           value="{{ result['middle_name'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="surnmae" class="text-dark fw-bold">Surname<span class="text-danger">*</span></label>
+                                    <input type="text" id="surnmae" name="surnmae"
+                                           class="form-control"
+                                           placeholder="Enter Surnmae"
+                                           required
+                                           readonly
+                                           value="{{ result['surname'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="mobile_no" class="text-dark fw-bold">Mobile Number<span class="text-danger">*</span></label>
+                                    <input type="text" id="mobile_no" name="mobile_no"
+                                           class="form-control"
+                                           placeholder="Enter Mobile Number"
+                                           required
+                                    />
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-3">
+                                    <label for="email" class="text-dark fw-bold">Email<span class="text-danger">*</span></label>
+                                    <input type="text" id="email" name="email"
+                                           class="form-control"
+                                           readonly
+                                           required
+                                           value="{{ result['email'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="aadhaar" class="text-dark fw-bold">
+                                        Verify Aadhaar Number
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="aadhaar" name="aadhaar"
+                                           class="form-control"
+                                           placeholder="Enter Aadhaar Number"
+                                           required
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pan" class="text-dark fw-bold">
+                                        PAN Number
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="pan" name="pan"
+                                           class="form-control"
+                                           placeholder="Enter Pan Number"
+                                           required
+                                           readonly
+                                           value="{{ result['pan'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="employee_id" class="text-dark fw-bold">
+                                        Employee ID
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="employee_id" name="employee_id"
+                                           class="form-control"
+                                           placeholder="Enter Employee ID"
+                                           required
+                                           readonly
+                                           value="{{ result['employee_id'] }}"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-3">
+                                    <label for="email" class="text-dark fw-bold">First Posting<span class="text-danger">*</span></label>
+                                    <input type="text" id="email" name="email"
+                                           class="form-control"
+                                           readonly
+                                           required
+                                           value="{{ result['email'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="aadhaar" class="text-dark fw-bold">
+                                        Verify Aadhaar Number
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="aadhaar" name="aadhaar"
+                                           class="form-control"
+                                           placeholder="Enter Aadhaar Number"
+                                           required
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pan" class="text-dark fw-bold">
+                                        PAN Number
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="pan" name="pan"
+                                           class="form-control"
+                                           placeholder="Enter Pan Number"
+                                           required
+                                           readonly
+                                           value="{{ result['pan'] }}"
+                                    />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="employee_id" class="text-dark fw-bold">
+                                        Employee ID
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" id="employee_id" name="employee_id"
+                                           class="form-control"
+                                           placeholder="Enter Employee ID"
+                                           required
+                                           readonly
+                                           value="{{ result['employee_id'] }}"
+                                    />
+                                </div>
+                            </div>
+
+
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary">Submit & Next</button>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- [ Main Content ] end -->
+        </div>
+
+{% endblock %}
+
